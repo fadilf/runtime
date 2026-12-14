@@ -38,7 +38,7 @@ Android may delay background collection; opening the app always triggers a colle
 ## Using the app
 
 - **Overview** shows today's time or the last seven calendar days, a daily trend, and the most-used apps. Tap an app to open its full session history.
-- **Apps** searches all recorded apps and sorts them by total time or name. App details start with typical session length and weekly trends; turn on **Session patterns** for the statistical charts.
+- **Apps** searches all recorded apps and sorts them by total time or name. App details show typical session length, weekly trends, and **Session patterns** charts.
 - **Settings** manages Usage Access, manual imports/exports, and an optional break from displaying insights. History continues collecting during a break.
 
 Refresh keeps the current overview visible while collection runs in the background. App labels and icons load away from the UI thread, icons are cached across screens, and app analysis cancels stale requests. Daily totals split sessions at local midnight, including daylight-saving boundaries.

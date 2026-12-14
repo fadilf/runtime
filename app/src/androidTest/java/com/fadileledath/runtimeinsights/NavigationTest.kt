@@ -49,6 +49,13 @@ class NavigationTest {
         compose.onNodeWithText("focus").performClick()
         compose.waitUntil(20_000) { !viewModel.detailState.value.loading }
         compose.onNodeWithText("A typical visit").assertIsDisplayed()
+        val details = compose.onNode(hasScrollToNodeAction())
+        details.performScrollToNode(hasText("Session patterns"))
+        compose.onNodeWithContentDescription("Show advanced session patterns").assertDoesNotExist()
+        for (title in listOf("Still in the app", "Time you might have left", "Chance of finishing soon", "Why long sessions matter")) {
+            details.performScrollToNode(hasText(title))
+            compose.onNodeWithText(title).assertIsDisplayed()
+        }
         compose.onNodeWithContentDescription("Back").performClick()
         compose.onNodeWithText("focus").assertIsDisplayed()
         compose.onNodeWithText("A typical visit").assertDoesNotExist()
