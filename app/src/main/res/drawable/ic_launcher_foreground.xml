@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Soft dashboard tile -->
+    <path
+        android:fillColor="#172554"
+        android:pathData="M25,18 L83,18 Q90,18 90,25 L90,83 Q90,90 83,90 L25,90 Q18,90 18,83 L18,25 Q18,18 25,18 Z" />
+    <path
+        android:fillColor="#1E3A8A"
+        android:fillAlpha="0.72"
+        android:pathData="M30,25 L78,25 Q84,25 84,31 L84,77 Q84,83 78,83 L30,83 Q24,83 24,77 L24,31 Q24,25 30,25 Z" />
+
+    <!-- Usage bars -->
+    <path android:fillColor="#8B5CF6" android:pathData="M34,66 L42,66 Q44,66 44,68 L44,76 Q44,78 42,78 L34,78 Q32,78 32,76 L32,68 Q32,66 34,66 Z" />
+    <path android:fillColor="#22D3EE" android:pathData="M50,55 L58,55 Q60,55 60,57 L60,76 Q60,78 58,78 L50,78 Q48,78 48,76 L48,57 Q48,55 50,55 Z" />
+    <path android:fillColor="#A78BFA" android:pathData="M66,44 L74,44 Q76,44 76,46 L76,76 Q76,78 74,78 L66,78 Q64,78 64,76 L64,46 Q64,44 66,44 Z" />
+
+    <!-- Runtime clock / insight ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#67E8F9"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:pathData="M74,36 A20,20 0,1 1,42 28" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#C4B5FD"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:pathData="M43,28 A20,20 0,0 1,62 22" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#F8FAFC"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M54,38 L54,27 M54,38 L64,43" />
+    <path
+        android:fillColor="#F8FAFC"
+        android:pathData="M54,34 A4,4 0,1 1,53.9 34 Z" />
+
+    <!-- Small insight spark -->
+    <path
+        android:fillColor="#FDE68A"
+        android:pathData="M79,27 L82,34 L89,37 L82,40 L79,47 L76,40 L69,37 L76,34 Z" />
+</vector>
