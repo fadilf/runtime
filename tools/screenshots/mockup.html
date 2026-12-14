@@ -7,7 +7,7 @@
   Illustrative mockups of the Runtime Compose UI, populated with made-up sample data.
   Colors, type scale, spacing and chart axes mirror app/src/main/java/.../ui/*.kt.
   Query parameters: screen=overview|apps|detail|settings, theme=light|dark,
-  period=today|week, advanced=1, scrollTo=<element id>.
+  period=today|week, scrollTo=<element id>.
   Rendered to PNG by render.js.
 -->
 <style>
@@ -110,8 +110,6 @@
   .slider .thumb { position:absolute; top:0; width:4px; height:44px; border-radius:2px; background:var(--primary); }
   .slider .tick { position:absolute; top:20px; width:4px; height:4px; border-radius:2px; }
 
-  .switch { width:52px; height:32px; border-radius:16px; background:var(--primary); position:relative; flex:none; }
-  .switch::after { content:""; position:absolute; right:4px; top:4px; width:24px; height:24px; border-radius:12px; background:var(--onPrimary); }
   .metric { flex:1; display:flex; flex-direction:column; gap:4px; }
   .metric b { font-size:16px; line-height:24px; font-weight:600; }
   .chart { height:190px; overflow:visible; }
@@ -355,7 +353,7 @@ function appsScreen() {
     </div>
     <div class="col g12" style="padding:0 20px 20px">${HISTORY.map(([k, m, s]) => usageRow(k, m, `${s} recorded sessions`, null)).join("")}</div>`;
 }
-function detail(advanced) {
+function detail() {
   const a = READER;
   let html = `<div class="row" style="padding:8px 20px 12px 8px; gap:8px"><div class="iconbtn">${icon("back")}</div>${appIcon("reader")}
       <div class="grow col"><div class="titleLarge">Reader</div><div class="bodySmall muted">All recorded history</div></div></div>
@@ -369,13 +367,14 @@ function detail(advanced) {
     ${chartSection("weekly", "Time over the weeks", "Week starting", "Time spent", weeklyChart(a.weekly))}
     ${chartSection("histogram", "How long you stay", "Session length", "Sessions", histogramChart(a))}
     <div class="panel"><div class="titleMedium">Longer visits</div><div class="bodyLarge muted">95% of your sessions finish within ${minutes(a.p95Minutes)}. Your longest recorded visit was ${minutes(a.longestMinutes)}.</div></div>
-    <div class="row" id="patterns"><div class="grow col"><div class="titleLarge">Session patterns</div><div class="bodySmall muted">Explore what happens as a visit goes on</div></div><div class="switch" style="${advanced ? "" : "display:none"}"></div></div>`;
-  if (advanced) {
+    <div class="col" id="patterns"><div class="titleLarge">Session patterns</div><div class="bodySmall muted">Explore what happens as a visit goes on</div></div>`;
+  {
     const primary = getComputedStyle(document.body).getPropertyValue("--primary").trim();
     const secondary = getComputedStyle(document.body).getPropertyValue("--secondary").trim();
     html += chartSection("survival", "Still in the app", "Minutes elapsed", "Sessions still going", lineChart(a.survival, primary, 1, null, v => `${Math.round(v * 100)}%`));
     html += chartSection("residual", "Time you might have left", "Minutes already spent", "Minutes remaining", lineChart(a.residual, secondary, Math.max(1, ...a.residual), a.reliable, v => `${Math.round(v)}m`));
     html += chartSection("hazard", "Chance of finishing soon", "Minutes elapsed", "Ending within 5 minutes", lineChart(a.hazard, primary, 1, null, v => `${Math.round(v * 100)}%`));
+    html += `<div class="panel"><div class="titleMedium">Why long sessions matter</div><div class="bodyLarge muted">A randomly selected visit averages ${minutes(a.meanMinutes)}. Weighting visits by the time they occupy raises that to ${minutes(a.lengthBiasedMeanMinutes)}. Long visits shape more of your time.</div></div>`;
   }
   return html + `<div class="bodySmall muted">${APPS.reader.pkg}</div></div>`;
 }
@@ -411,7 +410,7 @@ const q = new URLSearchParams(location.search);
 const screen = q.get("screen") || "overview";
 document.body.dataset.theme = q.get("theme") || "light";
 const scroller = document.getElementById("scroller");
-scroller.innerHTML = screen === "apps" ? appsScreen() : screen === "detail" ? detail(q.get("advanced") === "1") : screen === "settings" ? settingsScreen() : overview(q.get("period"));
+scroller.innerHTML = screen === "apps" ? appsScreen() : screen === "detail" ? detail() : screen === "settings" ? settingsScreen() : overview(q.get("period"));
 const navIndex = { overview: 0, apps: 1, detail: 1, settings: 2 }[screen];
 document.getElementById("nav").innerHTML = [["Overview", "barChart"], ["Apps", "apps"], ["Settings", "settings"]]
   .map(([t, ic], i) => `<div class="item ${i === navIndex ? "sel" : ""}"><div class="pill">${icon(ic)}</div>${t}</div>`).join("");

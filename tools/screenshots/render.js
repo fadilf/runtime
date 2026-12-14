@@ -9,7 +9,7 @@ const shots = [
   ["overview", "screen=overview"],
   ["apps", "screen=apps"],
   ["app-detail", "screen=detail"],
-  ["session-patterns", "screen=detail&advanced=1&scrollTo=patterns"],
+  ["session-patterns", "screen=detail&scrollTo=patterns"],
   ["settings", "screen=settings"],
   ["overview-dark", "screen=overview&period=week&theme=dark&scrollTo=week"],
 ];
