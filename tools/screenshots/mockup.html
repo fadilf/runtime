@@ -1,0 +1,422 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Runtime screenshot mockups</title>
+<!--
+  Illustrative mockups of the Runtime Compose UI, populated with made-up sample data.
+  Colors, type scale, spacing and chart axes mirror app/src/main/java/.../ui/*.kt.
+  Query parameters: screen=overview|apps|detail|settings, theme=light|dark,
+  period=today|week, advanced=1, scrollTo=<element id>.
+  Rendered to PNG by render.js.
+-->
+<style>
+  :root {
+    --primary:#176B5B; --onPrimary:#FFFFFF; --primaryContainer:#D8EEE5; --onPrimaryContainer:#123E34;
+    --secondary:#74613C; --secondaryContainer:#F2E8CF; --onSecondaryContainer:#1D192B;
+    --background:#F6F7F2; --onBackground:#202B27; --surface:#FFFFFF; --onSurface:#202B27;
+    --surfaceVariant:#E9EEE7; --onSurfaceVariant:#58655E; --outlineVariant:#DCE3DA; --outline:#79747E;
+    --statusIcons:#202B27;
+  }
+  [data-theme="dark"] {
+    --primary:#98D5BD; --onPrimary:#07382B; --primaryContainer:#1B4E3F; --onPrimaryContainer:#D8EEE5;
+    --secondary:#DAC698; --secondaryContainer:#51452A; --onSecondaryContainer:#E8DEF8;
+    --background:#101915; --onBackground:#E0EAE2; --surface:#19231E; --onSurface:#E0EAE2;
+    --surfaceVariant:#27362D; --onSurfaceVariant:#ADBDB1; --outlineVariant:#38473E; --outline:#938F99;
+    --statusIcons:#E0EAE2;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { background:var(--background); }
+  body { font-family:"Inter", "Roboto", sans-serif; color:var(--onBackground); -webkit-font-smoothing:antialiased; }
+  .phone { width:412px; height:915px; display:flex; flex-direction:column; overflow:hidden; background:var(--background); }
+  .status { height:32px; flex:none; display:flex; align-items:center; justify-content:space-between; padding:0 22px 0 26px; font-size:14px; font-weight:500; color:var(--statusIcons); }
+  .status .icons { display:flex; gap:6px; align-items:center; }
+  .status svg { fill:var(--statusIcons); }
+  .viewport { flex:1; overflow:hidden; position:relative; }
+  .scroller { position:absolute; left:0; right:0; top:0; }
+  .nav { flex:none; background:var(--surface); }
+  .nav .items { height:80px; display:flex; }
+  .nav .item { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; font-size:12px; font-weight:500; letter-spacing:.5px; color:var(--onSurfaceVariant); }
+  .nav .item .pill { width:64px; height:32px; border-radius:16px; display:flex; align-items:center; justify-content:center; }
+  .nav .item svg { fill:var(--onSurfaceVariant); }
+  .nav .item.sel { color:var(--onSurface); }
+  .nav .item.sel .pill { background:var(--secondaryContainer); }
+  .nav .item.sel svg { fill:var(--onSecondaryContainer); }
+  .gesture { height:24px; display:flex; align-items:center; justify-content:center; }
+  .gesture div { width:108px; height:4px; border-radius:2px; background:var(--onSurface); opacity:.45; }
+
+  .col { display:flex; flex-direction:column; }
+  .pad { padding:20px; }
+  .g20 { gap:20px; } .g18 { gap:18px; } .g12 { gap:12px; } .g10 { gap:10px; }
+  .label-overline { font-size:12px; line-height:16px; font-weight:500; letter-spacing:2px; color:var(--primary); }
+  .headlineLarge { font-size:32px; line-height:38px; font-weight:700; letter-spacing:-.8px; }
+  .headlineMedium { font-size:27px; line-height:34px; font-weight:700; letter-spacing:-.5px; }
+  .titleLarge { font-size:21px; line-height:28px; font-weight:600; }
+  .titleMedium { font-size:16px; line-height:23px; font-weight:600; }
+  .bodyLarge { font-size:16px; line-height:24px; }
+  .bodyMedium { font-size:14px; line-height:21px; }
+  .bodySmall { font-size:12px; line-height:16px; letter-spacing:.4px; }
+  .labelLarge { font-size:14px; line-height:20px; font-weight:600; }
+  .muted { color:var(--onSurfaceVariant); }
+  .row { display:flex; align-items:center; }
+  .grow { flex:1; min-width:0; }
+  .panel { background:var(--surface); border-radius:22px; padding:20px; display:flex; flex-direction:column; gap:12px; }
+  .iconbtn { width:48px; height:48px; display:flex; align-items:center; justify-content:center; }
+  .iconbtn svg { fill:var(--onSurfaceVariant); }
+  .textbtn { color:var(--primary); font-size:14px; font-weight:600; padding:10px 12px; display:flex; align-items:center; gap:6px; }
+  .textbtn svg { fill:var(--primary); }
+  .divider { height:1px; background:var(--outlineVariant); }
+
+  .period { display:flex; gap:4px; padding:4px; background:var(--surfaceVariant); border-radius:16px; }
+  .period div { flex:1; text-align:center; padding:12px 0; border-radius:12px; font-size:16px; line-height:24px; }
+  .period .on { background:var(--surface); font-weight:600; }
+  .summary { background:var(--primaryContainer); color:var(--onPrimaryContainer); border-radius:28px; padding:24px; display:flex; flex-direction:column; gap:10px; }
+  .big { font-size:44px; line-height:52px; font-weight:700; letter-spacing:-1.5px; }
+  .tip { background:var(--secondaryContainer); color:var(--onSecondaryContainer); border-radius:18px; padding:16px; display:flex; gap:12px; }
+  .tip svg { fill:var(--onSecondaryContainer); flex:none; }
+  .bars { height:128px; display:flex; gap:10px; align-items:flex-end; }
+  .bars .day { flex:1; display:flex; flex-direction:column; align-items:center; gap:8px; }
+  .bars .slot { height:90px; width:100%; display:flex; align-items:flex-end; }
+  .bars .bar { width:100%; border-radius:6px; background:var(--primaryContainer); }
+  .bars .bar.today { background:var(--primary); }
+  .bars .lbl { font-size:12px; line-height:16px; font-weight:500; letter-spacing:.5px; color:var(--onSurfaceVariant); }
+
+  .usage { background:var(--surface); border-radius:18px; padding:16px; display:flex; flex-direction:column; gap:12px; }
+  .usage .top { display:flex; align-items:center; gap:12px; }
+  .usage .chev { fill:var(--onSurfaceVariant); flex:none; }
+  .appicon { width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex:none; }
+  .appicon svg { fill:#fff; }
+  .ellipsis { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .progress { display:flex; align-items:center; height:4px; gap:4px; }
+  .progress .ind { height:4px; border-radius:2px; background:var(--primary); }
+  .progress .track { flex:1; height:4px; border-radius:2px; background:var(--surfaceVariant); position:relative; }
+  .progress .track::after { content:""; position:absolute; right:0; top:0; width:4px; height:4px; border-radius:2px; background:var(--primary); }
+
+  .field { height:56px; border:1px solid var(--outline); border-radius:16px; display:flex; align-items:center; gap:12px; padding:0 12px; font-size:16px; color:var(--onSurfaceVariant); }
+  .field svg { fill:var(--onSurfaceVariant); }
+
+  .section-label { display:flex; align-items:center; gap:10px; }
+  .section-label svg { fill:var(--primary); width:22px; height:22px; }
+  .btn { height:40px; border-radius:20px; display:flex; align-items:center; justify-content:center; gap:8px; font-size:14px; font-weight:600; letter-spacing:.1px; }
+  .btn svg { width:18px; height:18px; }
+  .btn.filled { background:var(--primary); color:var(--onPrimary); }
+  .btn.filled svg { fill:var(--onPrimary); }
+  .btn.outlined { border:1px solid var(--outline); color:var(--primary); }
+  .btn.outlined svg { fill:var(--primary); }
+  .slider { position:relative; height:44px; }
+  .slider .active, .slider .inactive { position:absolute; top:14px; height:16px; }
+  .slider .active { left:0; background:var(--primary); border-radius:8px 2px 2px 8px; }
+  .slider .inactive { right:0; background:var(--secondaryContainer); border-radius:2px 8px 8px 2px; }
+  .slider .thumb { position:absolute; top:0; width:4px; height:44px; border-radius:2px; background:var(--primary); }
+  .slider .tick { position:absolute; top:20px; width:4px; height:4px; border-radius:2px; }
+
+  .switch { width:52px; height:32px; border-radius:16px; background:var(--primary); position:relative; flex:none; }
+  .switch::after { content:""; position:absolute; right:4px; top:4px; width:24px; height:24px; border-radius:12px; background:var(--onPrimary); }
+  .metric { flex:1; display:flex; flex-direction:column; gap:4px; }
+  .metric b { font-size:16px; line-height:24px; font-weight:600; }
+  .chart { height:190px; overflow:visible; }
+  .chart text { font-size:10px; fill:var(--onSurfaceVariant); font-family:inherit; }
+  .center { align-self:center; }
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="status">
+    <span>4:32</span>
+    <span class="icons">
+      <svg width="17" height="17" viewBox="0 0 24 24"><path d="M12 21L23.6 7C23.1 6.6 18.6 3 12 3S.9 6.6.4 7L12 21z"/></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24"><path d="M2 22h20V2z"/></svg>
+      <svg width="11" height="18" viewBox="0 0 11 18"><rect x="3.5" y="0" width="4" height="2" rx="1"/><rect x="0.75" y="1.75" width="9.5" height="15.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" style="stroke:var(--statusIcons)"/><rect x="2.5" y="5" width="6" height="10.5" rx="1"/></svg>
+    </span>
+  </div>
+  <div class="viewport"><div class="scroller" id="scroller"></div></div>
+  <div class="nav">
+    <div class="items" id="nav"></div>
+    <div class="gesture"><div></div></div>
+  </div>
+</div>
+<script>
+// ---------- Material icon paths (24dp) ----------
+const P = {
+  barChart:"M4 9h4v11H4zm12 4h4v7h-4zm-6-9h4v16h-4z",
+  apps:"M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z",
+  settings:"M19.43 12.98c.04-.32.07-.64.07-.98 0-.34-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.09-.16-.26-.25-.44-.25-.06 0-.12.01-.17.03l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.06-.02-.12-.03-.18-.03-.17 0-.34.09-.43.25l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98 0 .33.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.09.16.26.25.44.25.06 0 .12-.01.17-.03l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.06.02.12.03.18.03.17 0 .34-.09.43-.25l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zm-1.98-1.71c.04.31.05.52.05.73 0 .21-.02.43-.05.73l-.14 1.13.89.7 1.08.84-.7 1.21-1.27-.51-1.04-.42-.9.68c-.43.32-.84.56-1.25.73l-1.06.43-.16 1.13-.2 1.35h-1.4l-.19-1.35-.16-1.13-1.06-.43c-.43-.18-.83-.41-1.23-.71l-.91-.7-1.06.43-1.27.51-.7-1.21 1.08-.84.89-.7-.14-1.13c-.03-.31-.05-.54-.05-.74s.02-.43.05-.73l.14-1.13-.89-.7-1.08-.84.7-1.21 1.27.51 1.04.42.9-.68c.43-.32.84-.56 1.25-.73l1.06-.43.16-1.13.2-1.35h1.39l.19 1.35.16 1.13 1.06.43c.43.18.83.41 1.23.71l.91.7 1.06-.43 1.27-.51.7 1.21-1.07.85-.89.7.14 1.13zM12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 6c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z",
+  refresh:"M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z",
+  lightbulb:"M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1l-.85.6V16h-4v-2.3l-.85-.6C7.8 12.16 7 10.63 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.63-.8 3.16-2.15 4.1z",
+  chevron:"M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z",
+  search:"M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z",
+  sort:"M3 18h6v-2H3v2zM3 6v2h18V6H3zm0 7h12v-2H3v2z",
+  back:"M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z",
+  lock:"M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10zm-6-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z",
+  folderOpen:"M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z",
+  download:"M18 15v3H6v-3H4v3c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-3h-2zm-1-4l-1.41-1.41L13 12.17V4h-2v8.17L8.41 9.59 7 11l5 5 5-5z",
+  upload:"M18 15v3H6v-3H4v3c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-3h-2zM7 9l1.41 1.41L11 7.83V16h2V7.83l2.59 2.58L17 9l-5-5-5 5z",
+  schedule:"M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z",
+  info:"M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z",
+  // glyphs for the sample apps' launcher icons
+  chat:"M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z",
+  globe:"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z",
+  book:"M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z",
+  place:"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z",
+  music:"M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z",
+  mail:"M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z",
+  camera:"M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z",
+  event:"M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z",
+  mic:"M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z",
+  edit:"M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z",
+  sun:"M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3z",
+  folder:"M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z",
+};
+const icon = (name, size = 24, cls = "") => `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 24 24"><path d="${P[name]}"/></svg>`;
+
+// ---------- Formatting helpers (same rules as RuntimeInsightsApp.kt) ----------
+function minutes(value) {
+  if (value <= 0) return "0m";
+  if (value < 1) return "<1m";
+  const r = Math.floor(value);
+  return r < 60 ? `${r}m` : r % 60 === 0 ? `${r / 60}h` : `${Math.floor(r / 60)}h ${r % 60}m`;
+}
+const share = (v, t) => t <= 0 ? 0 : Math.round(v / t * 100);
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+// ---------- Sample data (fictional apps) ----------
+const APPS = {
+  messages: { name:"Messages", pkg:"org.example.messages", color:"#2E7D6B", glyph:"chat" },
+  browser:  { name:"Browser",  pkg:"org.example.browser",  color:"#3D6FB4", glyph:"globe" },
+  reader:   { name:"Reader",   pkg:"org.example.reader",   color:"#B5652B", glyph:"book" },
+  maps:     { name:"Maps",     pkg:"org.example.maps",     color:"#3E8E4A", glyph:"place" },
+  music:    { name:"Music",    pkg:"org.example.music",    color:"#9A4A8F", glyph:"music" },
+  mail:     { name:"Mail",     pkg:"org.example.mail",     color:"#C2453D", glyph:"mail" },
+  camera:   { name:"Camera",   pkg:"org.example.camera",   color:"#55606B", glyph:"camera" },
+  calendar: { name:"Calendar", pkg:"org.example.calendar", color:"#3A7FA6", glyph:"event" },
+  podcasts: { name:"Podcasts", pkg:"org.example.podcasts", color:"#7A55B3", glyph:"mic" },
+  notes:    { name:"Notes",    pkg:"org.example.notes",    color:"#B08A1E", glyph:"edit" },
+  weather:  { name:"Weather",  pkg:"org.example.weather",  color:"#D08A22", glyph:"sun" },
+  files:    { name:"Files",    pkg:"org.example.files",    color:"#4F7A8C", glyph:"folder" },
+};
+// [app, minutes, sessions]
+const TODAY = [["messages",52,31],["browser",41,18],["reader",34,6],["maps",22,5],["music",19,4],["mail",15,12],["camera",6,9],["calendar",4,7]];
+const WEEK = [["messages",460,214],["browser",375,121],["reader",330,33],["music",185,29],["maps",130,22],["mail",115,86],["podcasts",100,11],
+  ["camera",52,47],["calendar",35,40],["weather",30,38],["notes",25,13],["files",25,19]];
+// Daily totals for Tue..Mon (today = Monday 14 Dec 2026, so far)
+const DAYS = [["T",252],["W",228],["T",271],["F",306],["S",352],["S",260],["M",193]];
+
+// Deterministic synthetic session history for the Reader detail screen.
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function readerSessions() {
+  const r = rng(20261214), out = [];
+  const gauss = () => Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(2 * Math.PI * r());
+  const weekWeights = [0.6,0.7,0.65,0.8,0.75,0.9,1.0,0.85,0.55,0.95,1.05,1.0,1.15,1.1,1.2,0.12];
+  const total = 520, wsum = weekWeights.reduce((a, b) => a + b, 0);
+  weekWeights.forEach((w, week) => {
+    const n = Math.round(total * w / wsum);
+    for (let i = 0; i < n; i++) out.push({ week, minutes: Math.min(118, Math.exp(Math.log(7.2) + 0.95 * gauss())) });
+  });
+  return out;
+}
+// Mirrors UsageAnalysisCalculator.calculate
+function analyze(sessions) {
+  const minutesList = sessions.map(s => s.minutes).sort((a, b) => a - b);
+  const maximum = Math.min(Math.max(Math.ceil(minutesList[minutesList.length - 1]), 1), 1440);
+  const bins = Math.max(Math.floor((maximum + 9) / 10), 1);
+  const histogram = Array(bins).fill(0);
+  minutesList.forEach(m => histogram[Math.min(Math.floor(m / 10), bins - 1)]++);
+  const n = minutesList.length;
+  const suffix = Array(n + 1).fill(0);
+  for (let i = n - 1; i >= 0; i--) suffix[i] = suffix[i + 1] + minutesList[i];
+  const counts = Array(maximum + 6).fill(0), residual = [];
+  let first = 0;
+  for (let t = 0; t < counts.length; t++) {
+    while (first < n && minutesList[first] < t) first++;
+    counts[t] = n - first;
+    if (t <= maximum) residual.push(counts[t] === 0 ? 0 : suffix[first] / counts[t] - t);
+  }
+  const survival = [], hazard = [];
+  for (let t = 0; t <= maximum; t++) {
+    survival.push(counts[t] / n);
+    hazard.push(counts[t] === 0 ? 0 : (counts[t] - counts[t + 5]) / counts[t]);
+  }
+  let reliable = -1;
+  for (let t = 0; t <= maximum; t++) if (counts[t] >= 15) reliable = t;
+  const sum = minutesList.reduce((a, b) => a + b, 0);
+  const weekly = Array(16).fill(0);
+  sessions.forEach(s => weekly[s.week] += s.minutes);
+  return {
+    sessionCount: n, totalMinutes: sum, meanMinutes: sum / n,
+    medianMinutes: n % 2 === 0 ? (minutesList[n / 2 - 1] + minutesList[n / 2]) / 2 : minutesList[Math.floor(n / 2)],
+    p95Minutes: minutesList[Math.max(Math.ceil(0.95 * n) - 1, 0)], longestMinutes: minutesList[n - 1],
+    lengthBiasedMeanMinutes: minutesList.reduce((a, m) => a + m * m, 0) / sum,
+    histogram, histogramMaxMinutes: bins * 10, survival, residual, hazard, reliable,
+    weekly: weekly.map((m, i) => ({ start: new Date(2026, 7, 31 + i * 7), minutes: m })),
+  };
+}
+const READER = analyze(readerSessions());
+
+// All-history totals for the Apps screen (Reader comes from the analysis above)
+const HISTORY = [["messages",7278,2874],["browser",5932,1530],["reader",READER.totalMinutes,READER.sessionCount],["music",2945,612],
+  ["maps",2080,410],["mail",1812,1688],["podcasts",1607,204],["camera",835,931],["calendar",562,702],["weather",480,655],["notes",401,233],["files",378,291]]
+  .sort((a, b) => b[1] - a[1]);
+
+// ---------- Components ----------
+const appIcon = key => `<div class="appicon" style="background:${APPS[key].color}">${icon(APPS[key].glyph, 24)}</div>`;
+function usageRow(key, mins, subtitle, fraction) {
+  const progress = fraction == null ? "" : `<div class="progress"><div class="ind" style="width:${Math.max(fraction * 100, 1)}%"></div><div class="track"></div></div>`;
+  return `<div class="usage"><div class="top">${appIcon(key)}
+    <div class="grow col" style="gap:3px"><div class="titleMedium ellipsis">${APPS[key].name}</div><div class="bodySmall muted">${subtitle}</div></div>
+    <div class="labelLarge">${minutes(mins)}</div>${icon("chevron", 18, "chev")}</div>${progress}</div>`;
+}
+const sectionLabel = (ic, title) => `<div class="section-label">${icon(ic, 22)}<div class="titleMedium">${title}</div></div>`;
+
+// Mirrors drawAxes in UsageCharts.kt; returns svg plus a plot-space mapper.
+function axes(w, h, xMax, yMax, xLabel, yLabel, reliableThrough) {
+  const L = 46, T = 8, R = 8, B = 24, pw = w - L - R, ph = h - T - B, bottom = T + ph;
+  let s = "";
+  if (reliableThrough != null && reliableThrough >= 0) {
+    const bx = L + pw * Math.min(reliableThrough, xMax) / xMax;
+    s += `<rect x="${L}" y="${T}" width="${bx - L}" height="${ph}" fill="#2E7D32" fill-opacity="0.10"/>`;
+    s += `<line x1="${bx}" y1="${T}" x2="${bx}" y2="${bottom}" stroke="#1B5E20" stroke-width="2" stroke-dasharray="6 4"/>`;
+    s += `<text x="${L + 4}" y="${T + 12}">15+ sessions</text>`;
+  }
+  for (let tick = 0; tick <= 4; tick++) {
+    const f = tick / 4, x = L + pw * f, y = bottom - ph * f;
+    s += `<line x1="${L}" y1="${y}" x2="${L + pw}" y2="${y}" stroke="var(--outlineVariant)" stroke-width="1"/>`;
+    s += `<line x1="${x}" y1="${bottom}" x2="${x}" y2="${bottom + 4}" stroke="var(--onSurfaceVariant)" stroke-width="1"/>`;
+    s += `<line x1="${L - 4}" y1="${y}" x2="${L}" y2="${y}" stroke="var(--onSurfaceVariant)" stroke-width="1"/>`;
+    s += `<text x="${x}" y="${bottom + 15}" text-anchor="middle">${esc(xLabel(xMax * f))}</text>`;
+    s += `<text x="${L - 7}" y="${y + 3}" text-anchor="end">${esc(yLabel(yMax * f))}</text>`;
+  }
+  s += `<line x1="${L}" y1="${T}" x2="${L}" y2="${bottom}" stroke="var(--onSurfaceVariant)" stroke-width="1"/>`;
+  s += `<line x1="${L}" y1="${bottom}" x2="${L + pw}" y2="${bottom}" stroke="var(--onSurfaceVariant)" stroke-width="1"/>`;
+  return { svg: s, L, T, pw, ph, bottom };
+}
+const CW = 332, CH = 190;
+const svgWrap = inner => `<svg class="chart" width="${CW}" height="${CH}">${inner}</svg>`;
+function weeklyChart(weeks) {
+  const max = Math.max(...weeks.map(w => w.minutes), 1);
+  const fmt = d => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const a = axes(CW, CH, Math.max(weeks.length - 1, 1), max, i => fmt(weeks[Math.min(Math.max(Math.round(i), 0), weeks.length - 1)].start), v => minutes(v));
+  const slot = a.pw / weeks.length, bw = Math.max(slot * 0.62, 2);
+  let bars = weeks.map((w, i) => { const h = a.ph * w.minutes / max; return `<rect x="${a.L + i * slot + (slot - bw) / 2}" y="${a.bottom - h}" width="${bw}" height="${h}" fill="var(--primary)"/>`; }).join("");
+  return svgWrap(a.svg + bars);
+}
+function histogramChart(an) {
+  const max = Math.max(...an.histogram, 1);
+  const a = axes(CW, CH, an.histogramMaxMinutes, max, v => `${Math.round(v)}m`, v => `${Math.round(v)}`);
+  const bw = a.pw / an.histogram.length;
+  const bars = an.histogram.map((c, i) => { const h = a.ph * c / max; return `<rect x="${a.L + i * bw + 2}" y="${a.bottom - h}" width="${Math.max(bw - 4, 1)}" height="${h}" fill="var(--primary)"/>`; }).join("");
+  return svgWrap(a.svg + bars);
+}
+function lineChart(values, color, max, reliableThrough, yLabel) {
+  const xMax = Math.max(values.length - 1, 1);
+  const a = axes(CW, CH, xMax, max, v => `${Math.round(v)}m`, yLabel, reliableThrough);
+  const step = a.pw / (values.length - 1);
+  let lines = "";
+  for (let i = 0; i < values.length - 1; i++) {
+    const op = reliableThrough != null && i >= reliableThrough ? 0.35 : 1;
+    lines += `<line x1="${a.L + i * step}" y1="${a.bottom - values[i] / max * a.ph}" x2="${a.L + (i + 1) * step}" y2="${a.bottom - values[i + 1] / max * a.ph}" stroke="${color}" stroke-opacity="${op}" stroke-width="3" stroke-linecap="round"/>`;
+  }
+  return svgWrap(a.svg + lines);
+}
+function chartSection(id, title, xAxis, yAxis, chart) {
+  return `<div class="panel" id="${id}"><div class="titleMedium">${title}</div><div class="bodySmall muted">${yAxis}</div>${chart}
+    <div class="bodySmall muted center">${xAxis}</div>
+    <div class="textbtn" style="padding:10px 0">${icon("info", 16)}How to read this</div></div>`;
+}
+
+// ---------- Screens ----------
+function overview(period) {
+  const today = period !== "week";
+  const list = today ? TODAY : WEEK;
+  const total = list.reduce((a, r) => a + r[1], 0);
+  const sessions = list.reduce((a, r) => a + r[2], 0);
+  const maxDay = Math.max(...DAYS.map(d => d[1]));
+  const bars = DAYS.map((d, i) => `<div class="day"><div class="slot"><div class="bar ${i === DAYS.length - 1 ? "today" : ""}" style="height:${Math.max(d[1] / maxDay * 90, 4)}px"></div></div><div class="lbl">${d[0]}</div></div>`).join("");
+  const first = list[0];
+  return `<div class="col pad g20">
+    <div class="row"><div class="grow col"><div class="label-overline">RUNTIME INSIGHTS</div><div class="headlineMedium">Your time, at a glance</div></div><div class="iconbtn">${icon("refresh")}</div></div>
+    <div class="period"><div class="${today ? "on" : ""}">Today</div><div class="${today ? "" : "on"}">7 days</div></div>
+    <div class="summary"><div class="titleMedium">${today ? "Time in apps today" : "Time in apps · last 7 days"}</div>
+      <div class="big">${minutes(total)}</div>
+      <div class="row" style="gap:20px"><div class="bodyMedium">${sessions} sessions</div><div class="bodyMedium">${list.length} apps</div></div>
+      <div class="bodySmall" style="opacity:.75">${today ? "Completed sessions since midnight" : `${minutes(total / 7)} per day across this window`}</div></div>
+    <div class="panel" id="week"><div class="row" style="justify-content:space-between"><div class="titleMedium">Your week</div><div class="bodySmall muted">Daily time</div></div><div class="bars">${bars}</div></div>
+    <div class="tip">${icon("lightbulb")}<div class="bodyMedium">${APPS[first[0]].name} accounts for ${share(first[1], total)}% of your recorded time ${today ? "today" : "in the last 7 days"}.</div></div>
+    <div class="row"><div class="titleLarge grow">Most used ${today ? "today" : "this week"}</div><div class="textbtn">All apps</div></div>
+    ${list.slice(0, 8).map(([k, m, s]) => usageRow(k, m, `${s} sessions · ${share(m, total)}%`, m / total)).join("")}
+    <div class="bodySmall muted">On-device history · Updated 4:31 PM<br>Sessions appear after you leave an app.</div>
+  </div>`;
+}
+function appsScreen() {
+  return `<div class="col pad g12" style="padding-bottom:20px">
+      <div class="headlineLarge">Your apps</div>
+      <div class="bodyLarge muted">Find an app. Understand your habits.</div>
+      <div class="field">${icon("search")}<span>Search apps</span></div>
+      <div class="row"><div class="bodySmall muted grow">${HISTORY.length} apps · all recorded history</div><div class="textbtn">${icon("sort", 18)}Most used</div></div>
+    </div>
+    <div class="col g12" style="padding:0 20px 20px">${HISTORY.map(([k, m, s]) => usageRow(k, m, `${s} recorded sessions`, null)).join("")}</div>`;
+}
+function detail(advanced) {
+  const a = READER;
+  let html = `<div class="row" style="padding:8px 20px 12px 8px; gap:8px"><div class="iconbtn">${icon("back")}</div>${appIcon("reader")}
+      <div class="grow col"><div class="titleLarge">Reader</div><div class="bodySmall muted">All recorded history</div></div></div>
+    <div class="col g18" style="padding:0 20px 20px">
+    <div class="panel"><div class="titleMedium">A typical visit</div><div class="headlineLarge" style="color:var(--primary)">${minutes(a.medianMinutes)}</div>
+      <div class="bodyMedium muted">Half your sessions are shorter than this; half are longer.</div><div class="divider"></div>
+      <div class="row" style="gap:16px;align-items:flex-start">
+        <div class="metric"><span class="bodySmall muted">Total time</span><b>${minutes(a.totalMinutes)}</b></div>
+        <div class="metric"><span class="bodySmall muted">Sessions</span><b>${a.sessionCount}</b></div>
+        <div class="metric"><span class="bodySmall muted">Average</span><b>${minutes(a.meanMinutes)}</b></div></div></div>
+    ${chartSection("weekly", "Time over the weeks", "Week starting", "Time spent", weeklyChart(a.weekly))}
+    ${chartSection("histogram", "How long you stay", "Session length", "Sessions", histogramChart(a))}
+    <div class="panel"><div class="titleMedium">Longer visits</div><div class="bodyLarge muted">95% of your sessions finish within ${minutes(a.p95Minutes)}. Your longest recorded visit was ${minutes(a.longestMinutes)}.</div></div>
+    <div class="row" id="patterns"><div class="grow col"><div class="titleLarge">Session patterns</div><div class="bodySmall muted">Explore what happens as a visit goes on</div></div><div class="switch" style="${advanced ? "" : "display:none"}"></div></div>`;
+  if (advanced) {
+    const primary = getComputedStyle(document.body).getPropertyValue("--primary").trim();
+    const secondary = getComputedStyle(document.body).getPropertyValue("--secondary").trim();
+    html += chartSection("survival", "Still in the app", "Minutes elapsed", "Sessions still going", lineChart(a.survival, primary, 1, null, v => `${Math.round(v * 100)}%`));
+    html += chartSection("residual", "Time you might have left", "Minutes already spent", "Minutes remaining", lineChart(a.residual, secondary, Math.max(1, ...a.residual), a.reliable, v => `${Math.round(v)}m`));
+    html += chartSection("hazard", "Chance of finishing soon", "Minutes elapsed", "Ending within 5 minutes", lineChart(a.hazard, primary, 1, null, v => `${Math.round(v * 100)}%`));
+  }
+  return html + `<div class="bodySmall muted">${APPS.reader.pkg}</div></div>`;
+}
+function settingsScreen() {
+  const delay = 7, steps = 31, width = 332;
+  const thumbX = width * delay / 30;
+  let ticks = "";
+  for (let i = 0; i < steps; i++) {
+    const x = Math.min(Math.max(width * i / 30 - 2, 4), width - 8);
+    if (Math.abs(width * i / 30 - thumbX) < 10) continue;
+    ticks += `<div class="tick" style="left:${x}px;background:${i < delay ? "var(--onPrimary)" : "var(--primary)"};opacity:${i < delay ? .6 : .5}"></div>`;
+  }
+  return `<div class="col pad g20">
+    <div><div class="headlineLarge">Settings</div><div class="bodyLarge muted">Your history, your control.</div></div>
+    <div class="panel">${sectionLabel("lock", "Private by design")}
+      <div class="bodyLarge muted">Usage history is stored on this device. Export a copy whenever you need it.</div><div class="divider"></div>
+      <div class="row"><div class="grow col"><div class="titleMedium">Usage Access</div><div class="bodySmall muted">Enabled · collecting completed sessions</div></div><div class="textbtn">Manage</div></div></div>
+    <div class="panel">${sectionLabel("folderOpen", "History &amp; backup")}
+      <div class="bodyLarge muted">Save your full session history as JSON, or restore a previous export. Matching sessions are skipped when importing.</div>
+      <div class="btn filled">${icon("download")}Export history</div>
+      <div class="btn outlined">${icon("upload")}Import history</div></div>
+    <div class="panel">${sectionLabel("schedule", "Take a break from insights")}
+      <div class="bodyLarge muted">Keep collecting history while hiding your overview and app details for a while.</div>
+      <div class="titleMedium">Hide insights for ${delay} days</div>
+      <div class="slider"><div class="active" style="width:${thumbX - 6}px"></div><div class="inactive" style="width:${width - thumbX - 6}px"></div>${ticks}<div class="thumb" style="left:${thumbX - 2}px"></div></div>
+      <div class="btn outlined">Start ${delay}-day break</div></div>
+    <div class="bodySmall muted">Android may delay background updates. Opening Runtime collects the latest completed sessions.</div>
+  </div>`;
+}
+
+// ---------- Render ----------
+const q = new URLSearchParams(location.search);
+const screen = q.get("screen") || "overview";
+document.body.dataset.theme = q.get("theme") || "light";
+const scroller = document.getElementById("scroller");
+scroller.innerHTML = screen === "apps" ? appsScreen() : screen === "detail" ? detail(q.get("advanced") === "1") : screen === "settings" ? settingsScreen() : overview(q.get("period"));
+const navIndex = { overview: 0, apps: 1, detail: 1, settings: 2 }[screen];
+document.getElementById("nav").innerHTML = [["Overview", "barChart"], ["Apps", "apps"], ["Settings", "settings"]]
+  .map(([t, ic], i) => `<div class="item ${i === navIndex ? "sel" : ""}"><div class="pill">${icon(ic)}</div>${t}</div>`).join("");
+const target = q.get("scrollTo") && document.getElementById(q.get("scrollTo"));
+if (target) scroller.style.transform = `translateY(${-(target.offsetTop - 12)}px)`;
+</script>
+</body>
+</html>
